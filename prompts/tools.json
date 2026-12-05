@@ -1,0 +1,89 @@
+[
+  {
+    "name": "get_rider_context",
+    "description": "Returns everything ROUVY knows about the rider for TODAY: the planned session (title, duration, intensity, purpose tag, whether it is the key session of the week), the plan goal and target event date, the rest of this week's sessions, rides from the last 14 days, saved preferences, and Garmin recovery data if the rider has connected Garmin (sleep, HRV status, Body Battery). Fields that are unavailable are null; never infer values for null fields. Read-only. Call this first, once per conversation.",
+    "input_schema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "search_workout_catalog",
+    "description": "Searches ROUVY's library of structured workouts. Use it after you have decided to complete, modify or replace today's session, to find the workout to propose. Filter by training purpose and by the time the rider actually has. Returns up to `limit` workouts, each with workout_id, title, duration_min, purpose, intensity and a one-line description. Only workouts returned by this tool exist; never invent a workout_id. If nothing matches, relax max_intensity or the duration range once, then fall back to the closest result. Read-only; it changes nothing for the rider.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "recovery",
+            "endurance",
+            "tempo",
+            "threshold",
+            "vo2",
+            "sprint"
+          ],
+          "description": "Training purpose of the workout you want."
+        },
+        "max_duration_min": {
+          "type": "integer",
+          "description": "Longest acceptable workout in minutes, e.g. the time the rider has."
+        },
+        "min_duration_min": {
+          "type": "integer",
+          "description": "Shortest acceptable workout in minutes. Optional."
+        },
+        "max_intensity": {
+          "type": "string",
+          "enum": [
+            "easy",
+            "moderate",
+            "hard",
+            "very_hard"
+          ],
+          "description": "Upper bound on intensity. Never higher than the planned session."
+        },
+        "limit": {
+          "type": "integer",
+          "default": 5,
+          "description": "Max results, 1-10."
+        }
+      },
+      "required": [
+        "purpose",
+        "max_duration_min"
+      ]
+    }
+  },
+  {
+    "name": "propose_workout_for_today",
+    "description": "Creates a PENDING proposal card that the rider sees with an 'Add to today' button. This does NOT schedule, start or modify anything. Only the rider's tap adds the workout, and that happens outside this conversation. Call at most once, only with a workout_id returned by search_workout_catalog in this conversation, and only when your decision is complete, modify or replace. Never call it when the decision is rest or when escalating. Returns a proposal_id and status 'pending_rider_approval'.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "workout_id": {
+          "type": "string",
+          "description": "ID from search_workout_catalog results."
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "complete",
+            "modify",
+            "replace"
+          ]
+        },
+        "reason_for_rider": {
+          "type": "string",
+          "description": "One or two plain-language sentences shown on the card."
+        }
+      },
+      "required": [
+        "workout_id",
+        "decision",
+        "reason_for_rider"
+      ]
+    }
+  }
+]

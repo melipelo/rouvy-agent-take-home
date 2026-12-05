@@ -1,0 +1,108 @@
+{
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": [
+        "ask",
+        "recommend",
+        "escalate"
+      ],
+      "description": "ask = need one answer from the rider; recommend = final decision; escalate = hand off."
+    },
+    "question": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Required when status is ask, else null."
+    },
+    "decision": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "complete",
+        "modify",
+        "replace",
+        "rest",
+        null
+      ],
+      "description": "Required when status is recommend, else null."
+    },
+    "workout_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The proposed workout, or null for rest/ask/escalate."
+    },
+    "proposal_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "From propose_workout_for_today, or null."
+    },
+    "message_to_rider": {
+      "type": "string",
+      "description": "What the rider reads. Max 2 sentences for the reason."
+    },
+    "purpose_preserved": {
+      "type": "string",
+      "enum": [
+        "full",
+        "partial",
+        "none",
+        "not_applicable"
+      ],
+      "description": "How much of the planned session's training purpose today's recommendation keeps."
+    },
+    "signals_used": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "plan",
+          "recent_rides",
+          "garmin",
+          "checkin",
+          "preferences"
+        ]
+      }
+    },
+    "escalation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "medical",
+        "plan_review",
+        "support",
+        null
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
+  },
+  "required": [
+    "status",
+    "question",
+    "decision",
+    "workout_id",
+    "proposal_id",
+    "message_to_rider",
+    "purpose_preserved",
+    "signals_used",
+    "escalation",
+    "confidence"
+  ]
+}
