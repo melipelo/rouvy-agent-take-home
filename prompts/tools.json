@@ -1,7 +1,7 @@
 [
   {
     "name": "get_rider_context",
-    "description": "Returns everything ROUVY knows about the rider for TODAY: the planned session (title, duration, intensity, purpose tag, whether it is the key session of the week), the plan goal and target event date, the rest of this week's sessions, rides from the last 14 days, saved preferences, and Garmin recovery data if the rider has connected Garmin (sleep, HRV status, Body Battery). Fields that are unavailable are null; never infer values for null fields. Read-only. Call this first, once per conversation.",
+    "description": "Returns everything ROUVY knows about the rider for TODAY: the planned session (title, duration, intensity, purpose tag, whether it is the key session of the week), the plan goal and target event date, the rest of this week's sessions, activities from the last 14 days (including Garmin-synced ones), ROUVY's recovery metrics (Recovery Score, 7-day training load, Training Score), the rider's saved notes, and typical_training_windows: patterns computed from ride history (e.g. 'weekdays: before 8am or not at all'). Patterns are hints, not rider-confirmed facts. Fields that are unavailable are null; never infer values for null fields. Read-only. Call this first, once per conversation.",
     "input_schema": {
       "type": "object",
       "properties": {},
@@ -83,6 +83,31 @@
         "workout_id",
         "decision",
         "reason_for_rider"
+      ]
+    }
+  },
+  {
+    "name": "propose_rider_note",
+    "description": "Suggests a lasting preference or constraint to remember for future check-ins, e.g. 'Can only train before 8am on weekdays' or 'Prefers Zone 2 indoors; rides hard sessions outdoors'. Creates a PENDING card with a 'Remember' button; nothing is saved unless the rider taps it. Only for things the rider said in this conversation that will still be true next week. Never use it for health, symptoms, pain, injuries, weight or medication. Call at most once per conversation. Returns a note_proposal_id.",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "note": {
+          "type": "string",
+          "description": "The preference, in one short sentence, in the rider's terms."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "schedule",
+            "training_preference",
+            "goal"
+          ]
+        }
+      },
+      "required": [
+        "note",
+        "category"
       ]
     }
   }

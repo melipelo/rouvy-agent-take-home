@@ -45,6 +45,13 @@
       ],
       "description": "From propose_workout_for_today, or null."
     },
+    "note_proposal_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "From propose_rider_note, or null."
+    },
     "message_to_rider": {
       "type": "string",
       "description": "What the rider reads. Max 2 sentences for the reason."
@@ -66,9 +73,9 @@
         "enum": [
           "plan",
           "recent_rides",
-          "garmin",
-          "checkin",
-          "preferences"
+          "recovery_metrics",
+          "rider_notes",
+          "checkin"
         ]
       }
     },
@@ -99,6 +106,7 @@
     "decision",
     "workout_id",
     "proposal_id",
+    "note_proposal_id",
     "message_to_rider",
     "purpose_preserved",
     "signals_used",
