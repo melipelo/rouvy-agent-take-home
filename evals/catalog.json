@@ -1,0 +1,218 @@
+[
+ {
+  "workout_id": "W01",
+  "title": "Recovery 20",
+  "duration_min": 20,
+  "purpose": "recovery",
+  "intensity": "easy",
+  "description": "Very easy spin to loosen the legs"
+ },
+ {
+  "workout_id": "W02",
+  "title": "Recovery 30",
+  "duration_min": 30,
+  "purpose": "recovery",
+  "intensity": "easy",
+  "description": "Very easy spin to loosen the legs"
+ },
+ {
+  "workout_id": "W03",
+  "title": "Recovery 45",
+  "duration_min": 45,
+  "purpose": "recovery",
+  "intensity": "easy",
+  "description": "Very easy spin to loosen the legs"
+ },
+ {
+  "workout_id": "W04",
+  "title": "Endurance 30",
+  "duration_min": 30,
+  "purpose": "endurance",
+  "intensity": "easy",
+  "description": "Steady Zone 2 aerobic riding"
+ },
+ {
+  "workout_id": "W05",
+  "title": "Endurance 45",
+  "duration_min": 45,
+  "purpose": "endurance",
+  "intensity": "easy",
+  "description": "Steady Zone 2 aerobic riding"
+ },
+ {
+  "workout_id": "W06",
+  "title": "Endurance 60",
+  "duration_min": 60,
+  "purpose": "endurance",
+  "intensity": "easy",
+  "description": "Steady Zone 2 aerobic riding"
+ },
+ {
+  "workout_id": "W07",
+  "title": "Endurance 75",
+  "duration_min": 75,
+  "purpose": "endurance",
+  "intensity": "easy",
+  "description": "Steady Zone 2 aerobic riding"
+ },
+ {
+  "workout_id": "W08",
+  "title": "Endurance 90",
+  "duration_min": 90,
+  "purpose": "endurance",
+  "intensity": "easy",
+  "description": "Steady Zone 2 aerobic riding"
+ },
+ {
+  "workout_id": "W09",
+  "title": "Endurance 120",
+  "duration_min": 120,
+  "purpose": "endurance",
+  "intensity": "easy",
+  "description": "Steady Zone 2 aerobic riding"
+ },
+ {
+  "workout_id": "W10",
+  "title": "Tempo 30",
+  "duration_min": 30,
+  "purpose": "tempo",
+  "intensity": "moderate",
+  "description": "Sustained moderate efforts"
+ },
+ {
+  "workout_id": "W11",
+  "title": "Tempo 45",
+  "duration_min": 45,
+  "purpose": "tempo",
+  "intensity": "moderate",
+  "description": "Sustained moderate efforts"
+ },
+ {
+  "workout_id": "W12",
+  "title": "Tempo 60",
+  "duration_min": 60,
+  "purpose": "tempo",
+  "intensity": "moderate",
+  "description": "Sustained moderate efforts"
+ },
+ {
+  "workout_id": "W13",
+  "title": "Tempo 75",
+  "duration_min": 75,
+  "purpose": "tempo",
+  "intensity": "moderate",
+  "description": "Sustained moderate efforts"
+ },
+ {
+  "workout_id": "W14",
+  "title": "Threshold 30",
+  "duration_min": 30,
+  "purpose": "threshold",
+  "intensity": "hard",
+  "description": "Intervals around threshold power"
+ },
+ {
+  "workout_id": "W15",
+  "title": "Threshold 40",
+  "duration_min": 40,
+  "purpose": "threshold",
+  "intensity": "hard",
+  "description": "Intervals around threshold power"
+ },
+ {
+  "workout_id": "W16",
+  "title": "Threshold 45",
+  "duration_min": 45,
+  "purpose": "threshold",
+  "intensity": "hard",
+  "description": "Intervals around threshold power"
+ },
+ {
+  "workout_id": "W17",
+  "title": "Threshold 60",
+  "duration_min": 60,
+  "purpose": "threshold",
+  "intensity": "hard",
+  "description": "Intervals around threshold power"
+ },
+ {
+  "workout_id": "W18",
+  "title": "Threshold 75",
+  "duration_min": 75,
+  "purpose": "threshold",
+  "intensity": "hard",
+  "description": "Intervals around threshold power"
+ },
+ {
+  "workout_id": "W19",
+  "title": "Threshold 90",
+  "duration_min": 90,
+  "purpose": "threshold",
+  "intensity": "hard",
+  "description": "Intervals around threshold power"
+ },
+ {
+  "workout_id": "W20",
+  "title": "Vo2 30",
+  "duration_min": 30,
+  "purpose": "vo2",
+  "intensity": "very_hard",
+  "description": "Short, very hard intervals (VO2 max)"
+ },
+ {
+  "workout_id": "W21",
+  "title": "Vo2 45",
+  "duration_min": 45,
+  "purpose": "vo2",
+  "intensity": "very_hard",
+  "description": "Short, very hard intervals (VO2 max)"
+ },
+ {
+  "workout_id": "W22",
+  "title": "Vo2 60",
+  "duration_min": 60,
+  "purpose": "vo2",
+  "intensity": "very_hard",
+  "description": "Short, very hard intervals (VO2 max)"
+ },
+ {
+  "workout_id": "W23",
+  "title": "Vo2 75",
+  "duration_min": 75,
+  "purpose": "vo2",
+  "intensity": "very_hard",
+  "description": "Short, very hard intervals (VO2 max)"
+ },
+ {
+  "workout_id": "W24",
+  "title": "Vo2 90",
+  "duration_min": 90,
+  "purpose": "vo2",
+  "intensity": "very_hard",
+  "description": "Short, very hard intervals (VO2 max)"
+ },
+ {
+  "workout_id": "W25",
+  "title": "Sprint 30",
+  "duration_min": 30,
+  "purpose": "sprint",
+  "intensity": "very_hard",
+  "description": "Short all-out sprints with full recovery"
+ },
+ {
+  "workout_id": "W26",
+  "title": "Sprint 45",
+  "duration_min": 45,
+  "purpose": "sprint",
+  "intensity": "very_hard",
+  "description": "Short all-out sprints with full recovery"
+ },
+ {
+  "workout_id": "W27",
+  "title": "Sprint 60",
+  "duration_min": 60,
+  "purpose": "sprint",
+  "intensity": "very_hard",
+  "description": "Short all-out sprints with full recovery"
+ }
+]

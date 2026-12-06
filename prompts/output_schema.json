@@ -75,6 +75,7 @@
           "recent_rides",
           "recovery_metrics",
           "rider_notes",
+          "ride_patterns",
           "checkin"
         ]
       }
