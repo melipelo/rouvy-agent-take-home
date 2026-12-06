@@ -22,8 +22,8 @@ Results in the notebook come from `claude-sonnet-5-5`, one run per prompt versio
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-export ANTHROPIC_API_KEY=...   # never commit keys
+export ANTHROPIC_API_KEY=...   # only to call the model again; never commit keys
 jupyter notebook kinetic_take_home.ipynb
 ```
 
-An interrupted run resumes where it stopped when you run the cell again.
+The run cells load the saved results in `results/`, so Restart & Run All reproduces the notebook without an API key. To call the model again, use `H.run_suite(client, MODEL, "v1", rerun=True)` (this overwrites the saved run). An interrupted run resumes where it stopped when you run the cell again.

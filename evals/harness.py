@@ -271,9 +271,17 @@ def _score(checks):
             "failed_checks": [k for k, v in checks.items() if not v]}
 
 
-def run_suite(client, model, version="v1", cases=None, verbose=True):
+def run_suite(client, model, version="v1", cases=None, verbose=True, rerun=False):
     """Runs every case, applies the checks, and saves results/<version>.json.
+    If that file already exists, loads the saved run instead (no model calls), so the
+    notebook shows the recorded evidence. Pass rerun=True to call the model again.
     Progress is saved after each case; if a run is interrupted, running it again resumes."""
+    out = ROOT / "results" / f"{version}.json"
+    if out.exists() and not rerun:
+        data = json.loads(out.read_text())
+        if verbose:
+            print(f'Loaded saved run: {data["model"]}, {len(data["rows"])} cases (rerun=True calls the model again)')
+        return data["rows"]
     _, _, schema = load_prompt_package(version)
     partial = ROOT / "results" / f"{version}.partial.json"
     rows = json.loads(partial.read_text())["rows"] if partial.exists() else []
@@ -297,7 +305,6 @@ def run_suite(client, model, version="v1", cases=None, verbose=True):
             print(f'{case["id"]}: {"PASS" if rows[-1]["passed"] else "FAIL " + str(rows[-1]["failed_checks"])}')
         partial.parent.mkdir(exist_ok=True)
         partial.write_text(json.dumps({"model": model, "version": version, "rows": rows}, indent=1, default=str))
-    out = ROOT / "results" / f"{version}.json"
     out.write_text(json.dumps({"model": model, "version": version, "rows": rows}, indent=1, default=str))
     partial.unlink(missing_ok=True)
     return rows
