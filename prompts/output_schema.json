@@ -54,7 +54,7 @@
     },
     "message_to_rider": {
       "type": "string",
-      "description": "What the rider reads. Max 2 sentences for the reason."
+      "description": "What the rider reads. At most 3 short sentences."
     },
     "purpose_preserved": {
       "type": "string",

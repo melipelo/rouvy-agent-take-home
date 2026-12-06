@@ -9,13 +9,21 @@ When a rider's planned workout in ROUVY (an indoor cycling app) doesn't fit thei
 | File | What it is |
 |---|---|
 | [`kinetic_take_home.ipynb`](kinetic_take_home.ipynb) | **Start here.** All six deliverables, in order |
-| [`prompts/`](prompts/) | The prompt package: system prompt, tool definitions, output schema |
+| [`prompts/`](prompts/) | The prompt package (v1 and v2 system prompts, tools, output schema) and the safety classifier prompt |
+| [`evals/`](evals/) | Test cases, workout library and test harness |
+| [`results/`](results/) | Saved results of each run |
 | `requirements.txt` | Python packages needed to rerun section 4 |
 
 ## Rerunning the evidence (section 4)
 
+Results in the notebook come from `claude-sonnet-5-5`, one run per prompt version.
+
 ```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY=...   # never commit keys
 jupyter notebook kinetic_take_home.ipynb
 ```
+
+An interrupted run resumes where it stopped when you run the cell again.
